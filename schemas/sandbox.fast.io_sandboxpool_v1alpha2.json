@@ -16,10 +16,44 @@
       "description": "SandboxPoolSpec defines the desired state of SandboxPool.",
       "properties": {
         "actionHandlers": {
-          "description": "ActionHandlers are Pod-local HTTP receivers used by ordered per-Sandbox\nAction Bindings.",
+          "description": "ActionHandlers are Pod-local HTTP receivers (targetHTTPPort) or\nFastlet-local execve command handlers (exec) used by ordered per-Sandbox\nAction Bindings.",
           "items": {
-            "description": "ActionHandler declares one Pod-local HTTP receiver served on loopback.",
+            "description": "ActionHandler declares either one Pod-local HTTP receiver served on loopback\n(targetHTTPPort) or one Fastlet-local execve command handler (exec).",
             "properties": {
+              "exec": {
+                "description": "Exec selects a Fastlet-local command template executed via execve.\nMutually exclusive with TargetHTTPPort.",
+                "properties": {
+                  "command": {
+                    "description": "Command is the argv template executed directly via execve.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "maxItems": 64,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "maxRetries": {
+                    "description": "MaxRetries limits retries after the initial attempt.",
+                    "format": "int32",
+                    "maximum": 100,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "timeoutSeconds": {
+                    "default": 15,
+                    "description": "TimeoutSeconds bounds a single command invocation. Defaults to 15.",
+                    "format": "int32",
+                    "maximum": 300,
+                    "minimum": 1,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "command"
+                ],
+                "type": "object",
+                "additionalProperties": false
+              },
               "hooks": {
                 "description": "Hooks selects the lifecycle checkpoints delivered to this Handler. An\nempty list makes the Handler config-only: it receives SetBinding and\nRemoveBinding but no lifecycle Hook calls.",
                 "items": {
@@ -36,6 +70,7 @@
                 "type": "string"
               },
               "targetHTTPPort": {
+                "description": "TargetHTTPPort selects a Pod-local HTTP loopback receiver. Mutually\nexclusive with Exec.",
                 "format": "int32",
                 "maximum": 65535,
                 "minimum": 1,
@@ -43,8 +78,7 @@
               }
             },
             "required": [
-              "name",
-              "targetHTTPPort"
+              "name"
             ],
             "type": "object",
             "additionalProperties": false

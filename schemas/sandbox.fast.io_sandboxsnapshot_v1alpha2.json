@@ -17,7 +17,7 @@
       "properties": {
         "mode": {
           "default": "Full",
-          "description": "Mode selects what the snapshot persists. RootfsOnly persists only the\nwritable rootfs layer (consumers boot from disk) and requires the\nOverlayBD artifact path; Full (default) also captures memory and\ndevice state. Immutable per the one-shot spec convention.",
+          "description": "Mode selects what the snapshot persists. RootfsOnly persists only the\nwritable rootfs layer (consumers boot from disk) and requires the\nassigned fastlet to advertise the matching rootfs-only capability;\nFull (default) also captures memory and device state. Immutable per\nthe one-shot spec convention.",
           "enum": [
             "Full",
             "RootfsOnly"
@@ -171,6 +171,19 @@
             "Failed"
           ],
           "type": "string"
+        },
+        "resourceLimits": {
+          "description": "ResourceLimits records the admitted limits bundled with the published artifact.",
+          "properties": {
+            "cpu": {
+              "type": "string"
+            },
+            "memory": {
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
         },
         "sandboxUID": {
           "description": "SandboxUID is the UID of the snapshotted Sandbox incarnation.",
