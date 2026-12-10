@@ -839,7 +839,7 @@
             },
             "kmsKeyID": {
               "description": "The key ID, key alias, key ARN, or alias ARN of the KMS Key to use\nfor EBS encryption",
-              "pattern": "(^[A-z0-9-_\\/]{1,256}$)|(^(arn:(aws|aws-us-gov|aws-cn):kms:[a-z0-9-]+:\\d{12}:(key|alias))\\/[0-9A-Za-z-]{1,256}$)|(^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$)",
+              "pattern": "(^[A-z0-9-_\\/]{1,256}$)|(^(arn:aws[a-z-]*:kms:[a-z0-9-]+:\\d{12}:(key|alias))\\/[0-9A-Za-z-]{1,256}$)|(^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$)",
               "type": "string"
             },
             "size": {

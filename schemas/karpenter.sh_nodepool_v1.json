@@ -81,7 +81,8 @@
               ]
             },
             "consolidateAfter": {
-              "description": "ConsolidateAfter is the duration the controller will wait\nbefore attempting to terminate nodes that are underutilized.\nRefer to ConsolidationPolicy for how underutilization is considered.\nWhen replicas is set, ConsolidateAfter is simply ignored",
+              "default": "0s",
+              "description": "ConsolidateAfter is the duration the controller will wait\nbefore attempting to terminate nodes that are underutilized.\nRefer to ConsolidationPolicy for how underutilization is considered.\nWhen replicas is set, ConsolidateAfter is simply ignored.",
               "pattern": "^(([0-9]+(s|m|h))+|Never)$",
               "type": "string"
             },
@@ -96,9 +97,6 @@
               "type": "string"
             }
           },
-          "required": [
-            "consolidateAfter"
-          ],
           "type": "object",
           "additionalProperties": false
         },
@@ -286,14 +284,14 @@
                       "operator": {
                         "description": "Represents a key's relationship to a set of values.\nValid operators are In, NotIn, Exists, DoesNotExist. Gt, Lt, Gte, and Lte.",
                         "enum": [
-                          "Gte",
-                          "Lte",
                           "In",
                           "NotIn",
                           "Exists",
                           "DoesNotExist",
                           "Gt",
-                          "Lt"
+                          "Lt",
+                          "Gte",
+                          "Lte"
                         ],
                         "type": "string"
                       },
