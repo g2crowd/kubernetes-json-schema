@@ -821,6 +821,16 @@
             }
           ]
         },
+        "context": {
+          "description": "Context is a Reserved field in EC2 APIs\nhttps://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFleet.html",
+          "type": "string",
+          "x-kubernetes-validations": [
+            {
+              "message": "context cannot be empty",
+              "rule": "self != ''"
+            }
+          ]
+        },
         "ephemeralStorage": {
           "default": {
             "iops": 3000,

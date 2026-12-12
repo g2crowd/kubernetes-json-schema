@@ -141,8 +141,12 @@
           "description": "UID is a type that holds unique ID values, including UUIDs.  Because we\ndon't ONLY use UUIDs, this is an alias to string.  Being a type captures\nintent and helps make sure that UIDs and names do not get conflated.",
           "type": "string"
         },
+        "localConsumable": {
+          "description": "LocalConsumable reports whether the producing Fastlet holds a pinned\nlocal copy of the snapshot artifacts during Publishing so consumers\npinned to that Fastlet can use ManifestRef before remote upload ends.",
+          "type": "boolean"
+        },
         "manifestRef": {
-          "description": "ManifestRef is the published s3:// manifest.json or immutable oci://\nsnapfiles manifest reference. Set on Succeeded, and also on a Failed\nsnapshot whose publication already completed (e.g. a mode-drift\nrejection) so deletion retains ownership of remote cleanup.",
+          "description": "ManifestRef is the published s3:// manifest.json or immutable oci://\nsnapfiles manifest reference. Set on Succeeded, on Publishing when\nLocalConsumable is true, and also on a Failed snapshot whose\npublication already completed (e.g. a mode-drift rejection) so deletion\nretains ownership of remote cleanup.",
           "type": "string"
         },
         "message": {
